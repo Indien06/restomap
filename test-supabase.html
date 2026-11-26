@@ -9,8 +9,10 @@
 <body>
     <h1>Test de la connexion à Supabase</h1>
     <p id="resultat">Connexion en cours...</p>
+    <p id="moyenne"></p>
 
     <script src="js/supabase.js"></script>
+    <script src="js/avis.js"></script>
     <script>
         // On demande la table avis pour vérifier que la connexion marche
         async function testerConnexion() {
@@ -25,6 +27,12 @@
                 return;
             }
             resultat.textContent = "Connexion réussie ! Nombre d'avis : " + data.length;
+
+            // On teste aussi la moyenne d'un restaurant de test
+            const avisTest = await chargerAvis("test");
+            const moyenne = calculerMoyenne(avisTest);
+            document.querySelector("#moyenne").textContent =
+                "Restaurant test : " + avisTest.length + " avis, moyenne : " + moyenne;
         }
 
         testerConnexion();

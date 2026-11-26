@@ -16,3 +16,19 @@ async function chargerAvis(restaurantId) {
     }
     return data;
 }
+
+// Calcule la note moyenne d'une liste d'avis
+// renvoie null si le restaurant n'a pas encore d'avis (marqueur gris)
+function calculerMoyenne(listeAvis) {
+    if (listeAvis.length === 0) {
+        return null;
+    }
+
+    let total = 0;
+    for (let avis of listeAvis) {
+        total = total + avis.note;
+    }
+
+    const moyenne = total / listeAvis.length;
+    return Math.round(moyenne * 10) / 10; // arrondi à 1 chiffre après la virgule
+}
