@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test connexion Supabase - RestoMap</title>
+    <!-- librairie Supabase (comme dans le cours) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Test de la connexion à Supabase</h1>
+    <p id="resultat">Connexion en cours...</p>
+
+    <script src="js/supabase.js"></script>
+    <script>
+        // On demande la table avis pour vérifier que la connexion marche
+        async function testerConnexion() {
+            const resultat = document.querySelector("#resultat");
+
+            const { data, error } = await client
+                .from("avis")
+                .select("*");
+
+            if (error) {
+                resultat.textContent = "Erreur : " + error.message;
+                return;
+            }
+            resultat.textContent = "Connexion réussie ! Nombre d'avis : " + data.length;
+        }
+
+        testerConnexion();
+    </script>
+</body>
+</html>
