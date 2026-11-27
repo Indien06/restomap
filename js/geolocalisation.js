@@ -2,10 +2,11 @@
 
 // Demande la position au navigateur.
 // quandTrouvee = fonction appelée avec (latitude, longitude) quand la position est connue
-function obtenirPosition(quandTrouvee) {
+// quandErreur  = fonction appelée avec un message quand on n'a pas la position
+function obtenirPosition(quandTrouvee, quandErreur) {
     // certains navigateurs n'ont pas la géolocalisation
     if (!navigator.geolocation) {
-        console.log("La géolocalisation n'est pas disponible dans ce navigateur");
+        quandErreur("Ton navigateur ne permet pas la géolocalisation.");
         return;
     }
 
@@ -20,6 +21,13 @@ function obtenirPosition(quandTrouvee) {
         (erreur) => {
             // 2e fonction : position refusée ou introuvable
             console.log("Erreur de géolocalisation :", erreur.message);
+
+            // erreur.code vaut 1 quand l'utilisateur a cliqué sur « Bloquer »
+            if (erreur.code === 1) {
+                quandErreur("Tu as refusé la géolocalisation. Autorise-la pour voir les restaurants autour de toi.");
+            } else {
+                quandErreur("Impossible de trouver ta position pour le moment.");
+            }
         }
     );
 }
