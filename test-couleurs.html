@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test couleurs et légende - RestoMap</title>
+    <link rel="stylesheet" href="css/legende.css">
+</head>
+<body>
+    <h1>Test des couleurs</h1>
+
+    <!-- La légende : à copier dans la page de la carte -->
+    <div id="legende">
+        <h2>Note moyenne</h2>
+        <p><span class="vert">●</span> 4 ou plus</p>
+        <p><span class="orange">●</span> de 2 à moins de 4</p>
+        <p><span class="rouge">●</span> moins de 2</p>
+        <p><span class="gris">●</span> pas encore noté</p>
+    </div>
+
+    <h2>Résultat de couleurSelonMoyenne</h2>
+    <ul id="resultats"></ul>
+
+    <script src="js/couleurs.js"></script>
+    <script>
+        // on teste la fonction avec quelques moyennes
+        const moyennes = [4.5, 4, 3.7, 2, 1.2, null];
+        const liste = document.querySelector("#resultats");
+
+        for (let moyenne of moyennes) {
+            const li = document.createElement("li");
+            li.textContent = "Moyenne " + moyenne + " → " + couleurSelonMoyenne(moyenne);
+            liste.appendChild(li);
+        }
+    </script>
+</body>
+</html>

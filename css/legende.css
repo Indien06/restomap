@@ -1,0 +1,22 @@
+/* Légende des couleurs des marqueurs */
+
+#legende {
+    background-color: white;
+    border: 1px solid gray;
+    padding: 10px;
+}
+
+#legende h2 {
+    font-size: 16px;
+    margin: 0 0 5px 0;
+}
+
+#legende p {
+    margin: 3px 0;
+}
+
+/* les ronds de couleur (le caractère ●) */
+.vert { color: green; }
+.orange { color: orange; }
+.rouge { color: red; }
+.gris { color: gray; }
