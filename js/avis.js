@@ -32,3 +32,17 @@ function calculerMoyenne(listeAvis) {
     const moyenne = total / listeAvis.length;
     return Math.round(moyenne * 10) / 10; // arrondi à 1 chiffre après la virgule
 }
+
+// Ajoute un avis dans la table avis
+// renvoie true si l'avis est bien enregistré, false sinon
+async function ajouterAvis(restaurantId, note, commentaire) {
+    const { error } = await client
+        .from("avis")
+        .insert([{ restaurant_id: restaurantId, note: note, commentaire: commentaire }]);
+
+    if (error) {
+        console.log("Erreur ajout de l'avis :", error.message);
+        return false;
+    }
+    return true;
+}

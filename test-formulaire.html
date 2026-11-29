@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Test formulaire d'avis - RestoMap</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <h1>Test du formulaire d'avis</h1>
@@ -33,5 +34,13 @@
     </form>
 
     <p id="message-avis"></p>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/avis.js"></script>
+    <script src="js/formulaire.js"></script>
+    <script>
+        // pour le test, on fait comme si la fiche du restaurant "test" était ouverte
+        restaurantSelectionne = "test";
+    </script>
 </body>
 </html>
