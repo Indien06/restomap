@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test formulaire d'avis - RestoMap</title>
+</head>
+<body>
+    <h1>Test du formulaire d'avis</h1>
+    <h2>Restaurant test</h2>
+
+    <!-- Le formulaire : à copier dans la fiche du restaurant -->
+    <form id="formulaire-avis">
+        <fieldset>
+            <legend>Donner ton avis</legend>
+
+            <label for="note">Note :</label>
+            <select id="note" name="note" required>
+                <option value="">Choisis une note</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Très bon</option>
+                <option value="3">3 - Correct</option>
+                <option value="2">2 - Bof</option>
+                <option value="1">1 - Mauvais</option>
+            </select>
+
+            <p>
+                <label for="commentaire">Commentaire (300 caractères max) :</label><br>
+                <textarea id="commentaire" name="commentaire" rows="4" cols="40" maxlength="300"></textarea>
+            </p>
+
+            <button type="submit">Envoyer mon avis</button>
+        </fieldset>
+    </form>
+
+    <p id="message-avis"></p>
+</body>
+</html>
