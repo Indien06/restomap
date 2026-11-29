@@ -8,6 +8,7 @@
 <body>
     <h1>Test du formulaire d'avis</h1>
     <h2>Restaurant test</h2>
+    <p id="moyenne-resto">Chargement de la note...</p>
 
     <!-- Le formulaire : à copier dans la fiche du restaurant -->
     <form id="formulaire-avis">
@@ -37,10 +38,12 @@
 
     <script src="js/supabase.js"></script>
     <script src="js/avis.js"></script>
+    <script src="js/couleurs.js"></script>
     <script src="js/formulaire.js"></script>
     <script>
         // pour le test, on fait comme si la fiche du restaurant "test" était ouverte
         restaurantSelectionne = "test";
+        afficherMoyenne();
     </script>
 </body>
 </html>
