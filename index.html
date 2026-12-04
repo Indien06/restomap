@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoMap</title>
+    <link rel="stylesheet" href="css/legende.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>RestoMap</h1>
+    <div id="map"></div>
+
+    <div id="legende">
+        <h2>Note moyenne</h2>
+        <p><span class="vert">●</span> 4 ou plus</p>
+        <p><span class="orange">●</span> de 2 à moins de 4</p>
+        <p><span class="rouge">●</span> moins de 2</p>
+        <p><span class="gris">●</span> pas encore noté</p>
+    </div>
+
+    <p id="moyenne-resto"></p>
+    <form id="formulaire-avis">
+        <fieldset>
+            <legend>Donner ton avis</legend>
+
+            <label for="note">Note :</label>
+            <select id="note" name="note" required>
+                <option value="">Choisis une note</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Très bon</option>
+                <option value="3">3 - Correct</option>
+                <option value="2">2 - Bof</option>
+                <option value="1">1 - Mauvais</option>
+            </select>
+
+            <p>
+                <label for="commentaire">Commentaire (300 caractères max) :</label><br>
+                <textarea id="commentaire" name="commentaire" rows="4" cols="40" maxlength="300"></textarea>
+            </p>
+
+            <button type="submit">Envoyer mon avis</button>
+        </fieldset>
+    </form>
+    <p id="message-avis"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="js/couleurs.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/carte.js"></script>
+    <script src="js/avis.js"></script>
+    <script src="js/geolocalisation.js"></script>
+    <script src="js/formulaire.js"></script>
+</body>
+</html>
