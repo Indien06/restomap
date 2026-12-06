@@ -1,7 +1,94 @@
+/* Style général de la page RestoMap */
+
 body {
-    margin : 0px;
+    margin: 0px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    color: #333333;
 }
 
+/* bandeau du titre */
+h1 {
+    margin: 0;
+    padding: 15px 20px;
+    background-color: #2e7d32;
+    color: white;
+    font-size: 28px;
+}
+
+/* message si la position est refusée */
+#message-position {
+    margin: 0;
+    padding: 0 20px;
+    color: #c62828;
+}
+
+/* la carte : moins haute pour voir la légende et le formulaire en dessous */
 #map {
-    height: 100vh;
+    height: 60vh;
+}
+
+/* légende, moyenne et formulaire : centrés, pas trop larges */
+#legende,
+#moyenne-resto,
+#formulaire-avis,
+#message-avis {
+    max-width: 600px;
+    margin: 15px auto;
+}
+
+#legende {
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#moyenne-resto {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* formulaire d'avis */
+fieldset {
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+legend {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+select,
+textarea {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    padding: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1b5e20;
+}
+
+#message-avis {
+    font-weight: bold;
 }
