@@ -20,38 +20,44 @@
 
     <!-- panneau à droite de la carte : présenté comme une addition de restaurant -->
     <aside id="panneau">
-    <div id="legende">
-        <h2>Note moyenne</h2>
-        <p><span class="vert">●</span> 4 ou plus</p>
-        <p><span class="orange">●</span> de 2 à moins de 4</p>
-        <p><span class="rouge">●</span> moins de 2</p>
-        <p><span class="gris">●</span> pas encore noté</p>
-    </div>
+        <div id="legende">
+            <h2>Note moyenne</h2>
+            <p><span class="vert">●</span> 4 ou plus</p>
+            <p><span class="orange">●</span> de 2 à moins de 4</p>
+            <p><span class="rouge">●</span> moins de 2</p>
+            <p><span class="gris">●</span> pas encore noté</p>
+        </div>
 
-    <p id="moyenne-resto">Clique sur un restaurant de la carte pour voir sa note.</p>
-    <form id="formulaire-avis">
-        <fieldset>
-            <legend>Donner ton avis</legend>
+        <div id="fiche-resto" class="cache">
+            <h2 id="nom-resto"></h2>
+            <p id="adresse-resto"></p>
+            <p id="moyenne-resto">Clique sur un restaurant de la carte pour voir sa note.</p>
+            <ul id="avis-liste"></ul>
+            <form id="formulaire-avis">
+                <fieldset>
+                    <legend>Donner ton avis</legend>
 
-            <label for="note">Note :</label>
-            <select id="note" name="note" required>
-                <option value="">Choisis une note</option>
-                <option value="5">5 - Excellent</option>
-                <option value="4">4 - Très bon</option>
-                <option value="3">3 - Correct</option>
-                <option value="2">2 - Bof</option>
-                <option value="1">1 - Mauvais</option>
-            </select>
+                    <label for="note">Note :</label>
+                    <select id="note" name="note" required>
+                        <option value="">Choisis une note</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Très bon</option>
+                        <option value="3">3 - Correct</option>
+                        <option value="2">2 - Bof</option>
+                        <option value="1">1 - Mauvais</option>
+                    </select>
 
-            <p>
-                <label for="commentaire">Commentaire (300 caractères max) :</label><br>
-                <textarea id="commentaire" name="commentaire" rows="4" cols="40" maxlength="300"></textarea>
-            </p>
+                    <p>
+                        <label for="commentaire">Commentaire (300 caractères max) :</label><br>
+                        <textarea id="commentaire" name="commentaire" rows="4" cols="40" maxlength="300"></textarea>
+                    </p>
 
-            <button type="submit">Envoyer mon avis</button>
-        </fieldset>
-    </form>
-    <p id="message-avis"></p>
+                    <button type="submit">Envoyer mon avis</button>
+                    <button type="button" id="fermer-fiche" class="btn-fermer-fiche">Fermer</button>
+                </fieldset>
+            </form>
+            <p id="message-avis"></p>
+        </div>
     </aside>
     </main>
 

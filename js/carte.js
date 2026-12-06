@@ -1,6 +1,6 @@
 // Carte Leaflet de RestoMap
 const marqueurs = {};
-const SERVEUR_OVERPASS = "https://maps.vk.com/osm/tools/overpass/api/interpreter";
+const SERVEUR_OVERPASS = "https://overpass-api.de/api/interpreter";
 // Position par défaut : Chicoutimi, zoom 14 (Dane la recentre sur la vraie position)
 // Variable globale : les autres fichiers peuvent faire carte.setView(...)
 const carte = L.map("map").setView([48.428, -71.068], 14);
@@ -40,7 +40,53 @@ async function chargerRestaurants(lat,lon) {
                 radius: 8
             }).addTo(carte);
 
-            marqueur.bindTooltip(nom);
+            marqueur.on("click", async () => {
+                restaurantSelectionne = id;
+                document.getElementById("nom-resto").textContent = nom;
+
+                const numero = element.tags["addr:housenumber"];
+                const rue = element.tags["addr:street"];
+                const ville = element.tags["addr:city"];
+                
+                let adresse = "Adresse non disponible";
+                if (rue){
+                    adresse = rue;
+                    if (numero){
+                        adresse = numero + " " + adresse;
+                    }
+                    if (ville) {
+                        adresse = adresse + ", " + ville;
+                    }   
+                }
+                document.getElementById("adresse-resto").textContent = adresse;
+
+                document.getElementById("fiche-resto").classList.remove("cache");
+                document.getElementById("message-avis").textContent = "";
+
+                document.getElementById("moyenne-resto").textContent = "Chargement...";
+                afficherMoyenne();
+
+                const avis = await chargerAvis(id);
+
+                const liste = document.getElementById("avis-liste");
+                liste.textContent = "";
+
+                if (avis.length === 0) {
+                    const li = document.createElement("li");
+                    li.textContent = "Aucun avis pour l'instant";
+                    liste.appendChild(li);
+                }else{
+                    avis.forEach(unAvis => {
+                        const li = document.createElement("li");
+                        let texte = unAvis.note + "/5";
+                        if (unAvis.commentaire) {
+                            texte += " - " + unAvis.commentaire;
+                        }
+                        li.textContent = texte;
+                        liste.appendChild(li);
+                    });
+                }
+            });
 
             marqueurs[id] = marqueur;
         }
@@ -48,4 +94,8 @@ async function chargerRestaurants(lat,lon) {
     catch (error) {
         console.error("Erreur lors du chargement des restaurants :", error);
     }
+
+    document.getElementById("fermer-fiche").addEventListener("click", () => {
+        document.getElementById("fiche-resto").classList.add("cache");
+    });
 }
