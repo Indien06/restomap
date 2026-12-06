@@ -83,6 +83,7 @@ async function recupererRestaurants(lat,lon) {
                 continue;
             }else{
                 const restos = await response.json();
+                localStorage.setItem("restos", JSON.stringify(restos.elements));
                 return restos.elements;
             }
         } catch (error) {
