@@ -84,21 +84,25 @@ main {
 /* la légende remplace l'en-tête du ticket */
 #legende {
     border: none;
-    padding: 0 0 14px 0;
-    border-bottom: 2px dashed #b8c0ca;
+    padding: 0 0 6px 0;
     background: none;
 }
 
 #legende h2 {
-    margin: 0 0 8px 0;
+    margin: 0 0 12px 0;
     font-size: 18px;
     font-weight: 700;
 }
 
 #legende p {
-    margin: 2px 0;
-    font-family: "Courier New", Courier, monospace;
+    margin: 8px 0;
     font-size: 14px;
+}
+
+/* les pointillés séparent la légende de la fiche, seulement quand la fiche est ouverte */
+#fiche-resto {
+    margin-top: 14px;
+    border-top: 2px dashed #b8c0ca;
 }
 
 /* la note moyenne : le « total » de l'addition */

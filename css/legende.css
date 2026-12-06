@@ -15,8 +15,24 @@
     margin: 3px 0;
 }
 
-/* les ronds de couleur (le caractère ●) */
-.vert { color: green; }
-.orange { color: orange; }
-.rouge { color: red; }
-.gris { color: gray; }
+/* chaque ligne : la pastille puis le texte, alignés au centre */
+#legende p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* les pastilles ont la même forme que les ronds de la carte */
+#legende span {
+    font-size: 0; /* cache le caractère ● pour ne garder que le rond */
+    width: 12px;
+    height: 12px;
+    border: 1px solid black;
+    border-radius: 50%;
+}
+
+/* mêmes couleurs que couleurSelonMoyenne (couleurs.js) */
+.vert { background-color: green; }
+.orange { background-color: orange; }
+.rouge { background-color: red; }
+.gris { background-color: gray; }
