@@ -13,7 +13,10 @@ obtenirPosition(
         L.marker([latitude, longitude]).addTo(carte).bindPopup("Tu es ici");
     },
     // si la position est refusée ou introuvable : la carte reste sur Chicoutimi
-    (message) => {
+    // et on affiche quand même les restos autour de Chicoutimi
+    async (message) => {
         messagePosition.textContent = message;
+        await chargerRestaurants(48.428, -71.068);
+        colorerMarqueurs();
     }
 );
