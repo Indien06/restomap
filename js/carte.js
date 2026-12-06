@@ -1,6 +1,10 @@
 // Carte Leaflet de RestoMap
 const marqueurs = {};
-const SERVEUR_OVERPASS = "https://maps.vk.com/osm/tools/overpass/api/interpreter";
+const SERVEURS_OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+    
+];
 // Position par défaut : Chicoutimi, zoom 14 (Dane la recentre sur la vraie position)
 // Variable globale : les autres fichiers peuvent faire carte.setView(...)
 const carte = L.map("map").setView([48.428, -71.068], 14);
@@ -70,26 +74,38 @@ function afficherRestos(elements) {
 }
 
 async function recupererRestaurants(lat,lon) {
-    const response = await fetch(SERVEUR_OVERPASS + "?data=" + encodeURIComponent("[out:json];(nwr[amenity=restaurant](around:1750," + lat + "," + lon + ");nwr[amenity=fast_food](around:1750," + lat + "," + lon + "););out center;"));
-    const data = await response.json();
-    return data.elements;
+    const requete = '[out:json];(nwr[amenity=restaurant](around:1750,' + lat + ',' + lon + ');nwr[amenity=fast_food](around:1750,' + lat + ',' + lon + '););out center;';
+    for (const serveur of SERVEURS_OVERPASS) {
+        try {
+            const response = await fetch(serveur + "?data=" + encodeURIComponent(requete));
+            if (!response.ok) {
+                console.log("Réponse non OK du serveur " + serveur);
+                continue;
+            }else{
+                const restos = await response.json();
+                return restos.elements;
+            }
+        } catch (error) {
+            console.error("Erreur avec le serveur " + serveur + " :", error);
+        }
+    }
+    return null;
 }
 
 async function chargerRestaurants(lat,lon) {
 
     document.getElementById("message-chargement").textContent = "Chargement des restaurants...";
 
-    try {
-        const data = await recupererRestaurants(lat,lon);
+    const data = await recupererRestaurants(lat,lon);
 
-        afficherRestos(data);
+    if (data === null) {
+        document.getElementById("message-chargement").textContent = "Impossible de charger les restaurants, rafraichir la page. Si le problème persiste, réessaie plus tard";
+        return;
+    }
 
-        document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
-    }
-    catch (error) {
-        console.error("Erreur lors du chargement des restaurants :", error);
-        document.getElementById("message-chargement").textContent = "Erreur lors du chargement des restaurants.";
-    }
+    afficherRestos(data);
+
+    document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
 }
 
 document.getElementById("fermer-fiche").addEventListener("click", () => {
