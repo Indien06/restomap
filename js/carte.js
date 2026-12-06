@@ -69,15 +69,20 @@ function afficherRestos(elements) {
     }
 }
 
+async function recupererRestaurants(lat,lon) {
+    const response = await fetch(SERVEUR_OVERPASS + "?data=" + encodeURIComponent("[out:json];(nwr[amenity=restaurant](around:1750," + lat + "," + lon + ");nwr[amenity=fast_food](around:1750," + lat + "," + lon + "););out center;"));
+    const data = await response.json();
+    return data.elements;
+}
+
 async function chargerRestaurants(lat,lon) {
 
     document.getElementById("message-chargement").textContent = "Chargement des restaurants...";
 
     try {
-        const response = await fetch(SERVEUR_OVERPASS + "?data=" + encodeURIComponent("[out:json];(nwr[amenity=restaurant](around:1750," + lat + "," + lon + ");nwr[amenity=fast_food](around:1750," + lat + "," + lon + "););out center;"));
-        const data = await response.json();
+        const data = await recupererRestaurants(lat,lon);
 
-        afficherRestos(data.elements);
+        afficherRestos(data);
 
         document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
     }
