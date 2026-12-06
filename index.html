@@ -4,16 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RestoMap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap">
     <link rel="stylesheet" href="css/legende.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-    <h1>RestoMap</h1>
-    <p id="message-position"></p>
+    <header>
+        <h1>RestoMap</h1>
+        <p id="message-position"></p>
+    </header>
+
+    <main>
     <div id="map"></div>
 
+    <!-- panneau à droite de la carte : présenté comme une addition de restaurant -->
+    <aside id="panneau">
     <div id="legende">
         <h2>Note moyenne</h2>
         <p><span class="vert">●</span> 4 ou plus</p>
@@ -22,7 +30,7 @@
         <p><span class="gris">●</span> pas encore noté</p>
     </div>
 
-    <p id="moyenne-resto"></p>
+    <p id="moyenne-resto">Clique sur un restaurant de la carte pour voir sa note.</p>
     <form id="formulaire-avis">
         <fieldset>
             <legend>Donner ton avis</legend>
@@ -46,6 +54,8 @@
         </fieldset>
     </form>
     <p id="message-avis"></p>
+    </aside>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <script src="js/couleurs.js"></script>
