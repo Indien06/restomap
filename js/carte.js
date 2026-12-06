@@ -75,6 +75,7 @@ function afficherRestos(elements) {
 
 async function recupererRestaurants(lat,lon) {
     const requete = '[out:json];(nwr[amenity=restaurant](around:1750,' + lat + ',' + lon + ');nwr[amenity=fast_food](around:1750,' + lat + ',' + lon + '););out center;';
+    
     for (const serveur of SERVEURS_OVERPASS) {
         try {
             const response = await fetch(serveur + "?data=" + encodeURIComponent(requete));
@@ -90,7 +91,15 @@ async function recupererRestaurants(lat,lon) {
             console.error("Erreur avec le serveur " + serveur + " :", error);
         }
     }
-    return null;
+
+    const localRestos = localStorage.getItem("restos");
+
+    if (localRestos == null) {
+        return null;
+    }else{
+        console.log("Overpass indisponible, on utilise la liste sauvegardée");
+        return JSON.parse(localRestos);
+    }
 }
 
 async function chargerRestaurants(lat,lon) {
