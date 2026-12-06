@@ -74,11 +74,9 @@ main {
     align-self: flex-start; /* le ticket fait la hauteur de son contenu */
     max-height: 100%;
     overflow-y: auto;
-    padding: 22px 22px 34px 22px;
+    padding: 22px;
+    border-radius: 6px; /* coins arrondis comme la carte */
     background-color: #ffffff;
-    /* bord du bas déchiré en dents de scie */
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
-            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
 }
 
 /* la légende remplace l'en-tête du ticket */
