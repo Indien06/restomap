@@ -81,8 +81,8 @@ async function chargerRestaurants(lat,lon) {
         console.error("Erreur lors du chargement des restaurants :", error);
         document.getElementById("message-chargement").textContent = "Erreur lors du chargement des restaurants.";
     }
-
-    document.getElementById("fermer-fiche").addEventListener("click", () => {
-        document.getElementById("fiche-resto").classList.add("cache");
-    });
 }
+
+document.getElementById("fermer-fiche").addEventListener("click", () => {
+    document.getElementById("fiche-resto").classList.add("cache");
+});
