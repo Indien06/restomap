@@ -37,6 +37,30 @@ async function afficherMoyenne() {
     zoneMoyenne.style.color = couleurSelonMoyenne(moyenne);
 }
 
+// Affiche la liste des avis du restaurant sélectionné (du plus récent au plus ancien)
+async function afficherListeAvis() {
+    const avis = await chargerAvis(restaurantSelectionne);
+
+    const liste = document.getElementById("avis-liste");
+    liste.textContent = "";
+
+    if (avis.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "Aucun avis pour l'instant";
+        liste.appendChild(li);
+    }else{
+        avis.forEach(unAvis => {
+            const li = document.createElement("li");
+            let texte = unAvis.note + "/5";
+            if (unAvis.commentaire) {
+                texte += " - " + unAvis.commentaire;
+            }
+            li.textContent = texte;
+            liste.appendChild(li);
+        });
+    }
+}
+
 formulaireAvis.addEventListener("submit", async (event) => {
     // empêche la page de se recharger
     event.preventDefault();
@@ -67,6 +91,8 @@ formulaireAvis.addEventListener("submit", async (event) => {
         afficherMoyenne();
         // 4. le rond du restaurant change de couleur si sa moyenne a changé
         colorerMarqueurs();
+        // 5. le nouvel avis apparaît tout de suite dans la liste
+        afficherListeAvis();
     } else {
         messageAvis.textContent = "Erreur : ton avis n'a pas pu être envoyé.";
     }

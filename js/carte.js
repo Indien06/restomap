@@ -66,26 +66,7 @@ async function chargerRestaurants(lat,lon) {
                 document.getElementById("moyenne-resto").textContent = "Chargement...";
                 afficherMoyenne();
 
-                const avis = await chargerAvis(id);
-
-                const liste = document.getElementById("avis-liste");
-                liste.textContent = "";
-
-                if (avis.length === 0) {
-                    const li = document.createElement("li");
-                    li.textContent = "Aucun avis pour l'instant";
-                    liste.appendChild(li);
-                }else{
-                    avis.forEach(unAvis => {
-                        const li = document.createElement("li");
-                        let texte = unAvis.note + "/5";
-                        if (unAvis.commentaire) {
-                            texte += " - " + unAvis.commentaire;
-                        }
-                        li.textContent = texte;
-                        liste.appendChild(li);
-                    });
-                }
+                afficherListeAvis();
             });
 
             marqueurs[id] = marqueur;
