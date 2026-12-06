@@ -12,3 +12,22 @@ function couleurSelonMoyenne(moyenne) {
         return "red";      // moins de 2
     }
 }
+
+// Colore chaque marqueur de la carte selon la note moyenne de son restaurant
+// utilise chargerTousLesAvis et calculerMoyenne (avis.js) et l'objet marqueurs (carte.js)
+async function colorerMarqueurs() {
+    const tousLesAvis = await chargerTousLesAvis();
+
+    for (const id in marqueurs) {
+        // on garde seulement les avis de ce restaurant
+        const avisDuResto = [];
+        for (const unAvis of tousLesAvis) {
+            if (unAvis.restaurant_id === id) {
+                avisDuResto.push(unAvis);
+            }
+        }
+
+        const moyenne = calculerMoyenne(avisDuResto);
+        marqueurs[id].setStyle({ fillColor: couleurSelonMoyenne(moyenne) });
+    }
+}

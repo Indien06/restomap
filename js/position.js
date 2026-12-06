@@ -5,9 +5,11 @@ const messagePosition = document.querySelector("#message-position");
 
 obtenirPosition(
     // si la position est trouvée : on centre la carte dessus et on met un marqueur
-    (latitude, longitude) => {
+    async (latitude, longitude) => {
         carte.setView([latitude, longitude], 15);
-        chargerRestaurants(latitude, longitude);
+        // on attend que les restos soient sur la carte avant de les colorer
+        await chargerRestaurants(latitude, longitude);
+        colorerMarqueurs();
         L.marker([latitude, longitude]).addTo(carte).bindPopup("Tu es ici");
     },
     // si la position est refusée ou introuvable : la carte reste sur Chicoutimi

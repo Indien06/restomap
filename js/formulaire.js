@@ -65,6 +65,8 @@ formulaireAvis.addEventListener("submit", async (event) => {
         champCommentaire.value = "";
         // 3. on met à jour la moyenne tout de suite
         afficherMoyenne();
+        // 4. le rond du restaurant change de couleur si sa moyenne a changé
+        colorerMarqueurs();
     } else {
         messageAvis.textContent = "Erreur : ton avis n'a pas pu être envoyé.";
     }

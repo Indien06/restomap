@@ -46,3 +46,17 @@ async function ajouterAvis(restaurantId, note, commentaire) {
     }
     return true;
 }
+
+// Récupère la note de tous les avis, pour tous les restaurants
+// une seule requête au lieu d'une par restaurant (sert à colorer les marqueurs)
+async function chargerTousLesAvis() {
+    const { data, error } = await client
+        .from("avis")
+        .select("restaurant_id, note");
+
+    if (error) {
+        console.log("Erreur chargement de tous les avis :", error.message);
+        return [];
+    }
+    return data;
+}
