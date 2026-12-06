@@ -1,6 +1,6 @@
 // Carte Leaflet de RestoMap
 const marqueurs = {};
-const SERVEUR_OVERPASS = "https://overpass-api.de/api/interpreter";
+const SERVEUR_OVERPASS = "https://maps.vk.com/osm/tools/overpass/api/interpreter";
 // Position par défaut : Chicoutimi, zoom 14 (Dane la recentre sur la vraie position)
 // Variable globale : les autres fichiers peuvent faire carte.setView(...)
 const carte = L.map("map").setView([48.428, -71.068], 14);
@@ -12,6 +12,63 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(carte);
 
+function afficherRestos(elements) {
+    for (const element of elements) {
+        const id = element.type + "/" + element.id;
+
+        let latResto;
+        let lonResto;
+        if (element.type === "node") {
+            latResto = element.lat;
+            lonResto = element.lon;
+        } else {
+            latResto = element.center.lat;
+            lonResto = element.center.lon;
+        }
+    
+        const nom = element.tags.name || "Restaurant sans nom";
+
+        const marqueur = L.circleMarker([latResto, lonResto],{
+            color: "black",
+            weight: 1,
+            fillColor: "gray", 
+            fillOpacity: 1, 
+            radius: 8
+        }).addTo(carte);
+
+        marqueur.on("click", async () => {
+            restaurantSelectionne = id;
+            document.getElementById("nom-resto").textContent = nom;
+
+            const numero = element.tags["addr:housenumber"];
+            const rue = element.tags["addr:street"];
+            const ville = element.tags["addr:city"];
+            
+            let adresse = "Adresse non disponible";
+            if (rue){
+                adresse = rue;
+                if (numero){
+                    adresse = numero + " " + adresse;
+                }
+                if (ville) {
+                    adresse = adresse + ", " + ville;
+                }   
+            }
+            document.getElementById("adresse-resto").textContent = adresse;
+
+            document.getElementById("fiche-resto").classList.remove("cache");
+            document.getElementById("message-avis").textContent = "";
+
+            document.getElementById("moyenne-resto").textContent = "Chargement...";
+            afficherMoyenne();
+
+            afficherListeAvis();
+        });
+
+        marqueurs[id] = marqueur;
+    }
+}
+
 async function chargerRestaurants(lat,lon) {
 
     document.getElementById("message-chargement").textContent = "Chargement des restaurants...";
@@ -20,60 +77,7 @@ async function chargerRestaurants(lat,lon) {
         const response = await fetch(SERVEUR_OVERPASS + "?data=" + encodeURIComponent("[out:json];(nwr[amenity=restaurant](around:1750," + lat + "," + lon + ");nwr[amenity=fast_food](around:1750," + lat + "," + lon + "););out center;"));
         const data = await response.json();
 
-        for (const element of data.elements) {
-            const id = element.type + "/" + element.id;
-
-            let latResto;
-            let lonResto;
-            if (element.type === "node") {
-                latResto = element.lat;
-                lonResto = element.lon;
-            } else {
-                latResto = element.center.lat;
-                lonResto = element.center.lon;
-            }
-             
-            const nom = element.tags.name || "Restaurant sans nom";
-
-            const marqueur = L.circleMarker([latResto, lonResto],{
-                color: "black",
-                weight: 1,
-                fillColor: "gray", 
-                fillOpacity: 1, 
-                radius: 8
-            }).addTo(carte);
-
-            marqueur.on("click", async () => {
-                restaurantSelectionne = id;
-                document.getElementById("nom-resto").textContent = nom;
-
-                const numero = element.tags["addr:housenumber"];
-                const rue = element.tags["addr:street"];
-                const ville = element.tags["addr:city"];
-                
-                let adresse = "Adresse non disponible";
-                if (rue){
-                    adresse = rue;
-                    if (numero){
-                        adresse = numero + " " + adresse;
-                    }
-                    if (ville) {
-                        adresse = adresse + ", " + ville;
-                    }   
-                }
-                document.getElementById("adresse-resto").textContent = adresse;
-
-                document.getElementById("fiche-resto").classList.remove("cache");
-                document.getElementById("message-avis").textContent = "";
-
-                document.getElementById("moyenne-resto").textContent = "Chargement...";
-                afficherMoyenne();
-
-                afficherListeAvis();
-            });
-
-            marqueurs[id] = marqueur;
-        }
+        afficherRestos(data.elements);
 
         document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
     }
