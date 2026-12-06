@@ -13,6 +13,9 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(carte);
 
 async function chargerRestaurants(lat,lon) {
+
+    document.getElementById("message-chargement").textContent = "Chargement des restaurants...";
+
     try {
         const response = await fetch(SERVEUR_OVERPASS + "?data=" + encodeURIComponent("[out:json];(nwr[amenity=restaurant](around:1750," + lat + "," + lon + ");nwr[amenity=fast_food](around:1750," + lat + "," + lon + "););out center;"));
         const data = await response.json();
@@ -71,9 +74,12 @@ async function chargerRestaurants(lat,lon) {
 
             marqueurs[id] = marqueur;
         }
+
+        document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
     }
     catch (error) {
         console.error("Erreur lors du chargement des restaurants :", error);
+        document.getElementById("message-chargement").textContent = "Erreur lors du chargement des restaurants.";
     }
 
     document.getElementById("fermer-fiche").addEventListener("click", () => {
