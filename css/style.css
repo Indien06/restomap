@@ -51,6 +51,13 @@ h1::before {
     font-size: 14px;
 }
 
+/* message de chargement des restos : même taille, mais en blanc */
+#message-chargement {
+    margin: 0;
+    color: white;
+    font-size: 14px;
+}
+
 /* ---------- carte + panneau côte à côte ---------- */
 
 main {
@@ -211,6 +218,17 @@ button:hover {
 @media (max-width: 760px) {
     body {
         height: auto;
+    }
+
+    /* les messages passent sous le titre, sur toute la largeur */
+    header {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+
+    #message-position,
+    #message-chargement {
+        width: 100%;
     }
 
     main {
