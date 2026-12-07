@@ -1,8 +1,9 @@
 // Carte Leaflet de RestoMap
 const marqueurs = {};
 const SERVEURS_OVERPASS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+    
+    "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter"
     
 ];
 // Position par défaut : Chicoutimi, zoom 14 (Dane la recentre sur la vraie position)
@@ -74,7 +75,7 @@ function afficherRestos(elements) {
 }
 
 async function recupererRestaurants(lat,lon) {
-    const requete = '[out:json];(nwr[amenity=restaurant](around:1750,' + lat + ',' + lon + ');nwr[amenity=fast_food](around:1750,' + lat + ',' + lon + '););out center;';
+    const requete = '[out:json];(nwr[amenity=restaurant](around:1500,' + lat + ',' + lon + ');nwr[amenity=fast_food](around:1500,' + lat + ',' + lon + '););out center;';
     
     for (const serveur of SERVEURS_OVERPASS) {
         try {
@@ -115,7 +116,11 @@ async function chargerRestaurants(lat,lon) {
 
     afficherRestos(data);
 
-    document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
+    if (data.length === 0) {
+        document.getElementById("message-chargement").textContent = "Aucun restaurant trouvé à proximité";
+    } else {
+        document.getElementById("message-chargement").textContent = "Clique sur un rond pour voir un resto et/ou donner ton avis";
+    }
 }
 
 document.getElementById("fermer-fiche").addEventListener("click", () => {
