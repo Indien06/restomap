@@ -213,6 +213,20 @@ button:hover {
     color: white;
 }
 
+#ouvrir-qr {
+    width: auto;
+    margin-left: auto;
+    padding: 4px 8px;
+    border: none;
+    background-color: transparent;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+#ouvrir-qr:hover {
+    background-color: #40505f;
+}
+
 /* ---------- petit écran (téléphone) : carte au-dessus, ticket en dessous ---------- */
 
 @media (max-width: 760px) {
