@@ -85,7 +85,11 @@ async function recupererRestaurants(lat,lon) {
                 continue;
             }else{
                 const restos = await response.json();
-                localStorage.setItem("restos", JSON.stringify(restos.elements));
+                // on ne sauvegarde que si la liste contient au moins un resto
+                // (Overpass surchargé peut répondre OK avec une liste vide)
+                if (restos.elements.length > 0) {
+                    localStorage.setItem("restos", JSON.stringify(restos.elements));
+                }
                 return restos.elements;
             }
         } catch (error) {
