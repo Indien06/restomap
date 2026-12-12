@@ -1,5 +1,6 @@
 // Carte Leaflet de RestoMap
 const marqueurs = {};
+let marqueurSelectionne = null;
 const SERVEURS_OVERPASS = [
     
     "https://maps.vk.com/osm/tools/overpass/api/interpreter",
@@ -42,6 +43,18 @@ function afficherRestos(elements) {
         }).addTo(carte);
 
         marqueur.on("click", async () => {
+            if (marqueurSelectionne !== null) {
+                marqueurSelectionne.setRadius(8);
+                marqueurSelectionne.setStyle({
+                    weight: 1
+                });
+            }
+            marqueur.bringToFront();
+            marqueur.setRadius(12);
+            marqueur.setStyle({
+                weight: 3
+            });
+            marqueurSelectionne = marqueur;
             restaurantSelectionne = id;
             document.getElementById("nom-resto").textContent = nom;
 
@@ -129,4 +142,11 @@ async function chargerRestaurants(lat,lon) {
 
 document.getElementById("fermer-fiche").addEventListener("click", () => {
     document.getElementById("fiche-resto").classList.add("cache");
+    if (marqueurSelectionne !== null) {
+        marqueurSelectionne.setRadius(8);
+        marqueurSelectionne.setStyle({
+            weight: 1
+        });
+    }
+    marqueurSelectionne = null;
 });
