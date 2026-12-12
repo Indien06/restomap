@@ -266,6 +266,10 @@ button:hover {
     margin-top: 10px;
 }
 
+.bulle-resto {
+    font-weight: bold;
+}
+
 /* ---------- petit écran (téléphone) : carte au-dessus, ticket en dessous ---------- */
 
 @media (max-width: 760px) {

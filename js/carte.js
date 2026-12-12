@@ -45,6 +45,7 @@ function afficherRestos(elements) {
 
         nomRestos[id] = nom;
         marqueur.bindTooltip(nom,{
+            className: "bulle-resto",
             direction: "top"
         });
 
@@ -156,3 +157,16 @@ document.getElementById("fermer-fiche").addEventListener("click", () => {
     }
     marqueurSelectionne = null;
 });
+
+function mettreAJourBulleNote(id, moyenne) {
+    const nom = nomRestos[id];
+
+    let texte;
+    if (moyenne === null) {
+        texte = nom + " - Pas encore noté";
+    } else {
+        texte = nom + " - " + moyenne + "/5";
+    }
+
+    marqueurs[id].setTooltipContent(texte);
+}

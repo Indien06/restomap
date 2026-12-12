@@ -29,5 +29,6 @@ async function colorerMarqueurs() {
 
         const moyenne = calculerMoyenne(avisDuResto);
         marqueurs[id].setStyle({ fillColor: couleurSelonMoyenne(moyenne) });
+        mettreAJourBulleNote(id, moyenne);
     }
 }
