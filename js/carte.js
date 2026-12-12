@@ -1,6 +1,7 @@
 // Carte Leaflet de RestoMap
 const marqueurs = {};
 let marqueurSelectionne = null;
+const nomRestos = {};
 const SERVEURS_OVERPASS = [
     
     "https://maps.vk.com/osm/tools/overpass/api/interpreter",
@@ -41,6 +42,11 @@ function afficherRestos(elements) {
             fillOpacity: 1, 
             radius: 8
         }).addTo(carte);
+
+        nomRestos[id] = nom;
+        marqueur.bindTooltip(nom,{
+            direction: "top"
+        });
 
         marqueur.on("click", async () => {
             if (marqueurSelectionne !== null) {
