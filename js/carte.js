@@ -82,8 +82,11 @@ function afficherRestos(elements) {
             document.getElementById("adresse-resto").textContent = adresse;
 
             document.getElementById("fiche-resto").classList.remove("cache");
-            document.getElementById("message-avis").textContent = "";
+            if (window.matchMedia("(max-width: 760px)").matches) {
+                document.getElementById("fiche-resto").scrollIntoView({ behavior: "smooth" });
+            }
 
+            document.getElementById("message-avis").textContent = "";
             document.getElementById("moyenne-resto").textContent = "Chargement...";
             afficherMoyenne();
 
