@@ -1,6 +1,6 @@
 # RestoMap — Carte des restaurants et de leurs avis
 
-Projet de groupe du cours **8WEB101 – Conception et programmation de sites Web** (UQAC, automne 2026).
+Projet libre du cours **8WEB101 – Conception et programmation de sites Web** (UQAC, automne 2026).
 
 RestoMap affiche sur une carte les restaurants autour de la personne utilisatrice. Chaque restaurant est un rond dont la couleur dépend de sa note moyenne. En cliquant sur un rond, on voit la fiche du restaurant, les avis déjà laissés, et on peut donner son propre avis.
 
