@@ -49,16 +49,15 @@ RestoMap/
 │   └── legende.css         Couleurs de la légende
 ├── img/
 │   └── qrcode-restomap.png QR code du site
-├── js/
-│   ├── couleurs.js         Couleur selon la moyenne, coloration des ronds
-│   ├── supabase.js         Création du client Supabase
-│   ├── carte.js            Carte, requête Overpass, ronds, fiche, sauvegarde localStorage
-│   ├── avis.js             Lire les avis, calculer la moyenne, ajouter un avis
-│   ├── geolocalisation.js  Fonction obtenirPosition()
-│   ├── position.js         Centre la carte sur la personne et charge les restaurants
-│   ├── formulaire.js       Vérification et envoi de l'avis, moyenne et liste des avis
-│   └── qrcode.js           Ouverture et fermeture de la fenêtre du QR code
-└── test-*.html             Pages de test de chaque partie (Supabase, couleurs, géolocalisation, formulaire)
+└── js/
+    ├── couleurs.js         Couleur selon la moyenne, coloration des ronds
+    ├── supabase.js         Création du client Supabase
+    ├── carte.js            Carte, requête Overpass, ronds, fiche, sauvegarde localStorage
+    ├── avis.js             Lire les avis, calculer la moyenne, ajouter un avis
+    ├── geolocalisation.js  Fonction obtenirPosition()
+    ├── position.js         Centre la carte sur la personne et charge les restaurants
+    ├── formulaire.js       Vérification et envoi de l'avis, moyenne et liste des avis
+    └── qrcode.js           Ouverture et fermeture de la fenêtre du QR code
 ```
 
 Ordre de chargement des scripts : `supabase-js` (CDN) → `leaflet.js` (CDN) → `couleurs.js` → `supabase.js` → `carte.js` → `avis.js` → `geolocalisation.js` → `position.js` → `formulaire.js` → `qrcode.js`.
@@ -86,7 +85,7 @@ Les restaurants eux-mêmes ne sont pas dans Supabase : ils viennent d'OpenStreet
 
 ## Tester en local
 
-Ouvrir le dossier dans VSCodium (ou VS Code) et lancer `index.html` avec l'extension **Live Preview** / **Live Server**. Les pages `test-*.html` permettent de tester chaque partie séparément.
+Ouvrir le dossier dans VSCodium (ou VS Code) et lancer `index.html` avec l'extension **Live Preview** / **Live Server**.
 
 ## Pistes d'amélioration
 - Filtrer les restaurants par note ou par type de cuisine
